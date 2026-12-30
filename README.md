@@ -10,9 +10,8 @@ A proposta é combinar fundamentação teórica, conhecimento arquitetural, exem
 
 | Material | Descrição | Acesso |
 |---|---|---|
-| Apostila de estudo | Fundamentação teórica, arquiteturas, fluxogramas e exemplos técnicos | [Acessar apostila em PDF](./download) |
+| Apostila de estudo | Fundamentação teórica, arquiteturas, fluxogramas e exemplos técnicos | [Acessar apostila em PDF](./material-de-estudo) |
 | Simulados interativos | 135 questões autorais com correção automática e acompanhamento de desempenho | [Acessar simulados online](https://laysabelici.github.io/databricks-estudo-certificado-data-engineer/) |
-
 ## Apostila de estudo
 
 Material voltado à compreensão dos conceitos, componentes e práticas de engenharia de dados no ecossistema Databricks, abordando:
