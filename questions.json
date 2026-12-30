@@ -1,0 +1,1892 @@
+[
+  {
+    "id": "P01",
+    "domain": "P",
+    "topic": "Arquitetura lakehouse",
+    "level": "Fundamental",
+    "prompt": "Uma empresa quer manter dados em formatos abertos no armazenamento de objetos e permitir consultas analíticas confiáveis sobre eles. Qual componente oferece transações ACID e histórico de versões para tabelas?",
+    "options": [
+      "Delta Lake",
+      "Lakeflow Jobs",
+      "SQL Warehouse",
+      "Databricks Git folders"
+    ],
+    "explanation": "Delta Lake adiciona um log transacional e recursos de confiabilidade a dados em arquivos, possibilitando transações ACID, controle de versões e operações como MERGE."
+  },
+  {
+    "id": "P02",
+    "domain": "P",
+    "topic": "Compute",
+    "level": "Aplicada",
+    "prompt": "Uma equipe de BI executa consultas SQL concorrentes em tabelas do Unity Catalog e deseja um endpoint otimizado para esse padrão de uso. Qual compute é mais adequado?",
+    "options": [
+      "SQL warehouse",
+      "Cluster interativo dedicado a cada analista",
+      "Um notebook sem compute",
+      "Lakeflow Jobs sem tarefas"
+    ],
+    "explanation": "O SQL warehouse é o compute destinado à execução de consultas SQL para analytics e BI; sua configuração deve considerar volume, concorrência e custo."
+  },
+  {
+    "id": "P03",
+    "domain": "P",
+    "topic": "Compute",
+    "level": "Aplicada",
+    "prompt": "Um ETL PySpark é executado diariamente por um job e não exige um ambiente de análise permanentemente ativo. Qual estratégia tende a evitar pagar por compute ocioso?",
+    "options": [
+      "Usar compute de job com início e encerramento associados à execução, ou serverless quando compatível",
+      "Manter um cluster interativo ligado 24 horas",
+      "Usar um SQL warehouse para executar qualquer script Python",
+      "Manter workers sempre ativos sem autoscaling"
+    ],
+    "explanation": "Compute de job é adequado a workloads automatizados e isolados; serverless, quando disponível e compatível, também reduz a necessidade de gerenciamento da infraestrutura."
+  },
+  {
+    "id": "P04",
+    "domain": "P",
+    "topic": "Unity Catalog",
+    "level": "Fundamental",
+    "prompt": "Qual componente centraliza a governança de dados, permissões, linhagem e metadados de objetos analíticos na plataforma?",
+    "options": [
+      "Unity Catalog",
+      "Delta transaction log",
+      "Databricks CLI",
+      "Spark UI"
+    ],
+    "explanation": "Unity Catalog organiza ativos e controla acesso por meio de catálogos, schemas e objetos governados, além de oferecer recursos de auditoria e linhagem."
+  },
+  {
+    "id": "P05",
+    "domain": "P",
+    "topic": "Delta Lake",
+    "level": "Intermediária",
+    "prompt": "Uma atualização de uma tabela Delta falha antes de realizar o commit. O que consumidores concorrentes devem observar?",
+    "options": [
+      "O snapshot consistente da última versão confirmada",
+      "Um conjunto arbitrário de linhas parcialmente atualizado",
+      "A remoção automática de todo o histórico",
+      "A tabela convertida automaticamente para CSV"
+    ],
+    "explanation": "Leitores de Delta observam snapshots consistentes; transações incompletas não são publicadas como novas versões válidas."
+  },
+  {
+    "id": "P06",
+    "domain": "P",
+    "topic": "Arquitetura",
+    "level": "Aplicada",
+    "prompt": "Na plataforma Databricks, qual associação de responsabilidades é correta para um pipeline governado?",
+    "options": [
+      "Delta Lake mantém a confiabilidade das tabelas; Unity Catalog governa o acesso; compute executa o processamento",
+      "Unity Catalog executa todas as transformações; Delta Lake agenda jobs; compute concede privilégios",
+      "Lakeflow Jobs armazena os dados; SQL Warehouse controla toda a linhagem; Delta Lake gerencia senhas",
+      "O notebook substitui o armazenamento, o catálogo e o compute"
+    ],
+    "explanation": "Os componentes se complementam: armazenamento transacional, governança e execução são responsabilidades distintas."
+  },
+  {
+    "id": "P07",
+    "domain": "P",
+    "topic": "Compute",
+    "level": "Intermediária",
+    "prompt": "Uma equipe quer executar notebooks exploratórios com bibliotecas Python e iterar rapidamente com outros engenheiros, sem confundir esse ambiente com um pipeline de produção. Qual escolha é mais coerente?",
+    "options": [
+      "Compute de uso interativo compatível com o notebook e com as políticas da organização",
+      "Uma warehouse SQL para qualquer operação Python",
+      "Um share de Delta Sharing",
+      "Um catálogo separado para cada célula"
+    ],
+    "explanation": "Compute interativo atende desenvolvimento e exploração; para produção, prefira a configuração de compute e automação apropriada à carga."
+  },
+  {
+    "id": "P08",
+    "domain": "P",
+    "topic": "Serverless",
+    "level": "Aplicada",
+    "prompt": "Ao escolher serverless compute para um workload suportado, qual responsabilidade tende a ser reduzida para o engenheiro?",
+    "options": [
+      "Provisionar e administrar manualmente a infraestrutura de compute",
+      "Definir a lógica de transformação dos dados",
+      "Conceder acesso às tabelas governadas",
+      "Validar regras de qualidade e contratos de dados"
+    ],
+    "explanation": "Serverless abstrai parte do provisionamento e da operação do compute, mas não elimina responsabilidades de código, governança ou qualidade."
+  },
+  {
+    "id": "P09",
+    "domain": "P",
+    "topic": "Workspace e plataforma",
+    "level": "Intermediária",
+    "prompt": "Uma equipe usa notebooks, Git, Jobs e tabelas governadas em uma única plataforma. Qual benefício arquitetural melhor descreve essa abordagem?",
+    "options": [
+      "Integra desenvolvimento, execução e governança, reduzindo a necessidade de coordenação entre ferramentas isoladas",
+      "Elimina a necessidade de ambientes dev e prod",
+      "Garante que toda consulta terá custo zero",
+      "Dispensa controle de versão dos códigos"
+    ],
+    "explanation": "Uma plataforma integrada permite coordenar o ciclo de vida de dados e workloads. Ainda são necessários controles de custos, qualidade e ambientes."
+  },
+  {
+    "id": "I01",
+    "domain": "I",
+    "topic": "Padrões de ingestão",
+    "level": "Fundamental",
+    "prompt": "Arquivos de vendas chegam em uma pasta de armazenamento de objetos em lotes diários. O time quer processar apenas arquivos ainda não ingeridos, sem reler todo o histórico. Que padrão atende melhor?",
+    "options": [
+      "Ingestão incremental",
+      "Full refresh a cada hora",
+      "Cross join com o histórico",
+      "Recriação manual do catálogo"
+    ],
+    "explanation": "A ingestão incremental identifica e processa novos dados, reduzindo reprocessamento; a estratégia precisa controlar estado e idempotência."
+  },
+  {
+    "id": "I02",
+    "domain": "I",
+    "topic": "COPY INTO",
+    "level": "Aplicada",
+    "prompt": "Arquivos Parquet são adicionados diariamente a um diretório. Para carregar novos arquivos em uma tabela Delta com uma instrução SQL, qual comando escolher?",
+    "options": [
+      "COPY INTO bronze.vendas FROM '/Volumes/empresa/raw/arquivos/vendas' FILEFORMAT = PARQUET",
+      "INSERT INTO bronze.vendas FROM FILEFORMAT PARQUET",
+      "UPDATE bronze.vendas FROM '/Volumes/empresa/raw/arquivos/vendas'",
+      "SELECT COPY FROM bronze.vendas USING PARQUET"
+    ],
+    "explanation": "COPY INTO carrega arquivos de fontes suportadas para tabelas Delta e rastreia arquivos já carregados para uma ingestão incremental."
+  },
+  {
+    "id": "I03",
+    "domain": "I",
+    "topic": "COPY INTO",
+    "level": "Intermediária",
+    "prompt": "O comando COPY INTO é executado novamente sobre uma origem com os mesmos arquivos já carregados, sem opções especiais que forcem reprocessamento. O que se espera?",
+    "options": [
+      "Arquivos previamente processados são ignorados",
+      "Todos os arquivos são necessariamente duplicados",
+      "A tabela de destino é apagada antes da ingestão",
+      "A execução sempre falha por conflito de versão"
+    ],
+    "explanation": "COPY INTO é idempotente em relação ao rastreamento de arquivos previamente carregados; a opção de forçar recarga altera esse comportamento."
+  },
+  {
+    "id": "I04",
+    "domain": "I",
+    "topic": "Auto Loader",
+    "level": "Aplicada",
+    "prompt": "Uma aplicação recebe milhões de arquivos JSON ao longo do tempo. É necessário descobrir novos arquivos de forma escalável utilizando Structured Streaming. Qual fonte Python deve ser utilizada?",
+    "options": [
+      "spark.readStream.format(\"cloudFiles\").option(\"cloudFiles.format\", \"json\").load(path)",
+      "spark.read.format(\"json\").option(\"copyInto\", \"true\").load(path)",
+      "spark.readStream.format(\"delta\").load(path)",
+      "spark.readStream.format(\"cloudFiles\").option(\"format\", \"delta\").table(path)"
+    ],
+    "explanation": "Auto Loader usa o formato cloudFiles e informa o formato do arquivo com cloudFiles.format. A descoberta incremental evita reler continuamente todos os arquivos."
+  },
+  {
+    "id": "I05",
+    "domain": "I",
+    "topic": "Auto Loader",
+    "level": "Intermediária",
+    "prompt": "Para permitir que o Auto Loader mantenha informações de schema inferido e acompanhe sua evolução, qual opção de leitura é apropriada?",
+    "options": [
+      "cloudFiles.schemaLocation",
+      "spark.sql.shuffle.partitions",
+      "mergeSchema no SELECT",
+      "checkpointInterval do catálogo"
+    ],
+    "explanation": "cloudFiles.schemaLocation define onde Auto Loader persiste informações sobre o schema; o checkpoint de streaming tem outra função, relacionada ao progresso da consulta."
+  },
+  {
+    "id": "I06",
+    "domain": "I",
+    "topic": "Auto Loader",
+    "level": "Aplicada",
+    "prompt": "Uma ingestão de JSON com Auto Loader deve preservar dados que não se encaixam no schema esperado sem descartar silenciosamente esses campos. Qual recurso ajuda?",
+    "options": [
+      "Coluna de dados resgatados (rescued data column)",
+      "COUNT DISTINCT",
+      "VACUUM",
+      "Broadcast join"
+    ],
+    "explanation": "A rescued data column pode preservar dados que não foram interpretados conforme o schema, como campos desconhecidos ou incompatibilidades de tipo, para análise posterior."
+  },
+  {
+    "id": "I07",
+    "domain": "I",
+    "topic": "Structured Streaming",
+    "level": "Intermediária",
+    "prompt": "Uma consulta de streaming deve processar os arquivos disponíveis e encerrar, permitindo que um job a execute periodicamente. Qual trigger atende esse caso?",
+    "options": [
+      "trigger(availableNow=True)",
+      "trigger(processingTime=\"0 seconds\") com execução contínua",
+      "trigger(once=False)",
+      "trigger(fullRefresh=True)"
+    ],
+    "explanation": "AvailableNow processa os dados disponíveis em um ou mais micro-batches e encerra, sendo apropriado para ingestões incrementais agendadas."
+  },
+  {
+    "id": "I08",
+    "domain": "I",
+    "topic": "Checkpoints",
+    "level": "Aplicada",
+    "prompt": "Um job interrompido precisa retomar uma ingestão streaming e preservar o progresso já processado. Qual ação é apropriada?",
+    "options": [
+      "Reutilizar o checkpoint persistente da mesma consulta, desde que a mudança seja compatível",
+      "Excluir o checkpoint a cada execução",
+      "Mudar aleatoriamente o diretório de checkpoint",
+      "Armazenar o progresso apenas em uma variável Python"
+    ],
+    "explanation": "Checkpoints armazenam estado e offsets/progresso. Substituí-los pode causar reprocessamento ou perda da continuidade; mudanças incompatíveis exigem planejamento."
+  },
+  {
+    "id": "I09",
+    "domain": "I",
+    "topic": "Lakeflow Connect",
+    "level": "Fundamental",
+    "prompt": "Qual recurso é projetado para simplificar a ingestão de fontes corporativas, incluindo conectores gerenciados e integração com Unity Catalog?",
+    "options": [
+      "Lakeflow Connect",
+      "Spark UI",
+      "Databricks Git folders",
+      "Delta Sharing recipient"
+    ],
+    "explanation": "Lakeflow Connect oferece mecanismos de ingestão por conectores, com opções que variam conforme fonte, disponibilidade e requisitos."
+  },
+  {
+    "id": "I10",
+    "domain": "I",
+    "topic": "Lakeflow Connect",
+    "level": "Aplicada",
+    "prompt": "Uma fonte SaaS suportada por um conector gerenciado deve alimentar tabelas governadas, e a equipe quer reduzir a manutenção de código de extração. Qual decisão é mais coerente?",
+    "options": [
+      "Avaliar e configurar o conector gerenciado do Lakeflow Connect",
+      "Implementar obrigatoriamente um scraper de tela",
+      "Exportar manualmente o SaaS a cada execução",
+      "Criar um cross join entre tabelas vazias"
+    ],
+    "explanation": "Conectores gerenciados podem reduzir o esforço operacional de extração para fontes suportadas. É preciso verificar recursos, autenticação e limitações de cada conector."
+  },
+  {
+    "id": "I11",
+    "domain": "I",
+    "topic": "Lakeflow Connect",
+    "level": "Aplicada",
+    "prompt": "Um sistema legado disponibiliza dados via API REST, mas não existe conector gerenciado apropriado. É necessário paginar resultados, tratar erros e persistir os dados. Qual estratégia é razoável?",
+    "options": [
+      "Usar um cliente REST em notebook ou tarefa Python, armazenar resultados e orquestrar no Lakeflow Jobs",
+      "Usar apenas GRANT SELECT para baixar os dados",
+      "Executar VACUUM na API",
+      "Usar COPY INTO diretamente em qualquer endpoint REST sem adaptação"
+    ],
+    "explanation": "Para APIs sem conector apropriado, uma extração customizada pode implementar autenticação, paginação, retentativas e persistência, com orquestração."
+  },
+  {
+    "id": "I12",
+    "domain": "I",
+    "topic": "JDBC",
+    "level": "Intermediária",
+    "prompt": "Uma tabela de origem em um banco relacional deve ser consultada via JDBC pelo Spark. Qual informação é indispensável para configurar a conexão?",
+    "options": [
+      "URL JDBC apropriada, consulta ou tabela e autenticação autorizada",
+      "Apenas o nome de um catálogo Delta",
+      "Um Delta Share obrigatoriamente",
+      "Somente o nome do job"
+    ],
+    "explanation": "A leitura JDBC depende da conectividade com o banco, driver e configuração da origem e credenciais. Segredos não devem ser embutidos no código."
+  },
+  {
+    "id": "I13",
+    "domain": "I",
+    "topic": "Volumes",
+    "level": "Fundamental",
+    "prompt": "Um processo precisa ler arquivos CSV avulsos em uma localização governada no Unity Catalog. Que objeto é apropriado para acesso a arquivos não tabulares?",
+    "options": [
+      "Volume",
+      "SQL warehouse",
+      "Job cluster",
+      "Share recipient"
+    ],
+    "explanation": "Volumes do Unity Catalog fornecem acesso governado a arquivos, inclusive dados que não estão organizados em tabelas."
+  },
+  {
+    "id": "I14",
+    "domain": "I",
+    "topic": "JSON",
+    "level": "Intermediária",
+    "prompt": "Um DataFrame contém uma coluna payload do tipo string com JSON válido. Qual função PySpark converte o conteúdo para uma estrutura definida por schema?",
+    "options": [
+      "from_json",
+      "to_json",
+      "explode_outer",
+      "regexp_replace exclusivamente"
+    ],
+    "explanation": "from_json interpreta JSON em string segundo um schema e retorna um valor estruturado, permitindo acessar seus campos."
+  },
+  {
+    "id": "I15",
+    "domain": "I",
+    "topic": "Dados semiestruturados",
+    "level": "Aplicada",
+    "prompt": "Uma origem JSON contém uma coluna itens do tipo array<struct>. A Silver precisa de uma linha por item para as compras que possuem itens. Qual operação resolve a mudança de granularidade?",
+    "options": [
+      "explode(\"itens\")",
+      "cast(\"itens\", \"string\")",
+      "drop(\"itens\")",
+      "countDistinct(\"itens\")"
+    ],
+    "explanation": "explode gera uma linha por elemento de um array. Se for necessário preservar linhas com array vazio/nulo, considere explode_outer."
+  },
+  {
+    "id": "I16",
+    "domain": "I",
+    "topic": "Dedupe na ingestão",
+    "level": "Aplicada",
+    "prompt": "Uma API pode reenviar eventos com a mesma chave lógica em execuções distintas. Qual desenho evita tratar cada reenvio como um evento novo na camada consolidada?",
+    "options": [
+      "Persistir a chave de negócio e aplicar deduplicação ou MERGE determinístico no destino",
+      "Usar somente append em todas as camadas sem controle de chaves",
+      "Aumentar o número de workers",
+      "Renomear a coluna de chave em cada execução"
+    ],
+    "explanation": "O rastreamento por arquivo não elimina duplicidade de negócio. Deduplicação por chave e upserts determinísticos ajudam a tornar a ingestão idempotente."
+  },
+  {
+    "id": "I17",
+    "domain": "I",
+    "topic": "Modo batch",
+    "level": "Fundamental",
+    "prompt": "Uma base pequena e estática é recebida uma vez em CSV e será analisada em um notebook. Qual opção é a mais simples para carregá-la como DataFrame?",
+    "options": [
+      "spark.read.option(\"header\", True).csv(path)",
+      "spark.readStream.format(\"kafka\").load(path)",
+      "spark.table(\"json\")",
+      "COPY INTO sem tabela de destino nem origem"
+    ],
+    "explanation": "A leitura batch de CSV com spark.read é apropriada para arquivos existentes e conjuntos sem necessidade de processamento incremental contínuo."
+  },
+  {
+    "id": "I18",
+    "domain": "I",
+    "topic": "Schema enforcement",
+    "level": "Intermediária",
+    "prompt": "Uma tabela Delta tem o campo valor como BIGINT e recebe um DataFrame com coluna incompatível. Sem evolução de schema habilitada, qual proteção tende a atuar?",
+    "options": [
+      "A validação de schema da tabela pode rejeitar a escrita incompatível",
+      "O catálogo converte qualquer tipo automaticamente para STRING",
+      "O Delta ignora todos os campos incompatíveis",
+      "O Spark transforma instantaneamente a tabela em um arquivo JSON"
+    ],
+    "explanation": "Schema enforcement protege a tabela contra escritas que violem seu schema. Conversões compatíveis ou explicitamente planejadas dependem dos tipos e operações."
+  },
+  {
+    "id": "I19",
+    "domain": "I",
+    "topic": "Schema evolution",
+    "level": "Aplicada",
+    "prompt": "Uma origem acrescentou uma coluna opcional e a equipe deseja incorporá-la ao destino Delta de modo controlado. Qual prática é apropriada?",
+    "options": [
+      "Avaliar a alteração e habilitar a evolução de schema na operação adequada",
+      "Executar DELETE FROM na tabela inteira",
+      "Modificar o checkpoint sem revisar compatibilidade",
+      "Desabilitar toda governança do Unity Catalog"
+    ],
+    "explanation": "Evolução de schema é uma decisão explícita. Deve-se validar impactos no contrato e consumidores e configurar a opção compatível com a operação de escrita."
+  },
+  {
+    "id": "I20",
+    "domain": "I",
+    "topic": "Auto Loader",
+    "level": "Intermediária",
+    "prompt": "Em uma ingestão por arquivos com Auto Loader, qual diferença entre modos de descoberta por listagem e por notificação/eventos é relevante?",
+    "options": [
+      "O primeiro enumera arquivos; o segundo utiliza eventos/notificações quando configurado e suportado",
+      "A listagem só lê tabelas SQL e a notificação só lê bancos JDBC",
+      "Os dois exigem reler todas as linhas de todos os arquivos a cada execução",
+      "A notificação substitui regras de schema"
+    ],
+    "explanation": "Os modos diferem no mecanismo de descoberta de arquivos. Notificações/eventos podem reduzir o custo de enumerar diretórios grandes, conforme suporte e configuração."
+  },
+  {
+    "id": "I21",
+    "domain": "I",
+    "topic": "COPY INTO vs Auto Loader",
+    "level": "Aplicada",
+    "prompt": "Há uma importação SQL com poucos lotes ocasionais e uma segunda fonte contínua de grande volume de arquivos. Qual combinação é tipicamente mais adequada?",
+    "options": [
+      "COPY INTO para os lotes simples e Auto Loader para a descoberta escalável de arquivos contínuos",
+      "Auto Loader para executar GRANT e COPY INTO para Kafka",
+      "COPY INTO sempre é obrigatório para streaming de baixo nível",
+      "Lakeflow Jobs sozinho elimina a necessidade de escolher um leitor"
+    ],
+    "explanation": "COPY INTO e Auto Loader tratam ingestão incremental de arquivos, mas o volume, a frequência e a necessidade de Structured Streaming influenciam a escolha."
+  },
+  {
+    "id": "I22",
+    "domain": "I",
+    "topic": "Bronze",
+    "level": "Fundamental",
+    "prompt": "Qual objetivo caracteriza uma camada Bronze bem desenhada?",
+    "options": [
+      "Preservar dados ingeridos com fidelidade à origem e metadados úteis para rastreabilidade",
+      "Conter apenas KPIs agregados para executivos",
+      "Descartar automaticamente todos os registros inválidos sem evidência",
+      "Substituir o armazenamento de objetos por tabelas temporárias"
+    ],
+    "explanation": "Bronze normalmente mantém dados próximos à origem, permitindo reprocessamento, auditoria e transformações posteriores."
+  },
+  {
+    "id": "I23",
+    "domain": "I",
+    "topic": "Metadados de arquivo",
+    "level": "Intermediária",
+    "prompt": "Ao ingerir arquivos, o engenheiro quer manter a rastreabilidade da origem de cada registro. Qual seleção é apropriada quando a fonte expõe a coluna de metadados de arquivo?",
+    "options": [
+      "Selecionar _metadata.file_path como uma coluna explícita durante a leitura",
+      "Selecionar current_catalog() como caminho do arquivo",
+      "Utilizar input do usuário como nome de todos os arquivos",
+      "Armazenar apenas COUNT(*)"
+    ],
+    "explanation": "_metadata.file_path, quando disponível em fontes de arquivo compatíveis, permite guardar o caminho de origem para auditoria e diagnóstico."
+  },
+  {
+    "id": "I24",
+    "domain": "I",
+    "topic": "API e paginação",
+    "level": "Aplicada",
+    "prompt": "Uma API restitui somente 1.000 registros por página e usa token de continuação. Como construir uma extração incremental confiável?",
+    "options": [
+      "Persistir o controle de paginação e o watermark conforme o contrato da API; tratar falhas e deduplicar reenvios",
+      "Consultar apenas a primeira página e assumir completude",
+      "Gerar um token aleatório para cada página",
+      "Usar SELECT DISTINCT no SQL para buscar a API automaticamente"
+    ],
+    "explanation": "A extração precisa percorrer páginas, controlar continuidade e tratar erros. Um watermark deve respeitar ordenação, atrasos e o contrato da fonte."
+  },
+  {
+    "id": "I25",
+    "domain": "I",
+    "topic": "Conectividade e segurança",
+    "level": "Intermediária",
+    "prompt": "O código de ingestão precisa acessar uma fonte autenticada. Qual prática protege credenciais?",
+    "options": [
+      "Usar um mecanismo autorizado de secrets ou identidade gerenciada, com privilégios mínimos",
+      "Colocar usuário e senha no README público",
+      "Enviar tokens para o log de execução",
+      "Gravar a senha como coluna na Bronze"
+    ],
+    "explanation": "Credenciais devem ser gerenciadas por mecanismos próprios de segredo/identidade, sem exposição em código, logs ou tabelas."
+  },
+  {
+    "id": "I26",
+    "domain": "I",
+    "topic": "Ingestão de alterações",
+    "level": "Aplicada",
+    "prompt": "Uma origem relacional envia inserções, atualizações e exclusões. Além da chave, o evento carrega uma sequência de mudança. O que o destino precisa considerar?",
+    "options": [
+      "Aplicar as mudanças em ordem lógica e tratar os diferentes tipos de operação de forma idempotente",
+      "Utilizar somente append e ignorar exclusões",
+      "Ordenar exclusivamente pelo nome do arquivo",
+      "Somar a chave de negócio para deduplicar"
+    ],
+    "explanation": "A captura de alterações exige semântica de operação e ordenação para manter um estado consolidado correto. Conectores CDC e recursos de aplicação de mudanças podem ajudar."
+  },
+  {
+    "id": "I27",
+    "domain": "I",
+    "topic": "Lakeflow Spark Declarative Pipelines",
+    "level": "Intermediária",
+    "prompt": "Em um pipeline declarativo que lê novos arquivos por meio de Auto Loader, qual tipo de objeto tende a representar uma ingestão incremental com processamento de streaming?",
+    "options": [
+      "Streaming table",
+      "View SQL temporária sem histórico",
+      "Share recipient",
+      "SQL warehouse"
+    ],
+    "explanation": "Streaming tables armazenam resultados de processamento incremental, enquanto views comuns representam consultas sem materialização dos seus dados."
+  },
+  {
+    "id": "T01",
+    "domain": "T",
+    "topic": "Arquitetura medalhão",
+    "level": "Fundamental",
+    "prompt": "A camada Silver deve fornecer registros de clientes padronizados e deduplicados para múltiplos consumidores. Qual etapa deve ocorrer ao promovê-los da Bronze para Silver?",
+    "options": [
+      "Aplicar limpeza, tipagem, validação e deduplicação conforme contrato",
+      "Calcular somente o faturamento anual agregado",
+      "Descartar os dados brutos antes de validar os registros",
+      "Copiar dados sem aplicar transformação alguma"
+    ],
+    "explanation": "Silver normalmente representa dados limpos, padronizados e enriquecidos no nível necessário para uso analítico posterior."
+  },
+  {
+    "id": "T02",
+    "domain": "T",
+    "topic": "Arquitetura medalhão",
+    "level": "Fundamental",
+    "prompt": "Qual objeto é um exemplo apropriado da camada Gold para relatórios executivos?",
+    "options": [
+      "Tabela com receita diária por região, derivada de dados validados",
+      "Arquivos JSON originais de um endpoint",
+      "Um checkpoint de streaming",
+      "Um arquivo de credenciais da origem"
+    ],
+    "explanation": "Gold organiza dados prontos para consumo e métricas de negócio, frequentemente agregados a uma granularidade alinhada ao usuário."
+  },
+  {
+    "id": "T03",
+    "domain": "T",
+    "topic": "SQL DDL e DML",
+    "level": "Fundamental",
+    "prompt": "Uma tabela Delta já existe e precisa receber uma nova linha com os valores (101, 'ATIVO'). Qual instrução usar?",
+    "options": [
+      "INSERT INTO clientes VALUES (101, 'ATIVO')",
+      "CREATE TABLE clientes VALUES (101, 'ATIVO')",
+      "ALTER TABLE clientes VALUES (101, 'ATIVO')",
+      "SELECT INTO clientes VALUES (101, 'ATIVO')"
+    ],
+    "explanation": "INSERT INTO acrescenta registros na tabela existente. CREATE e ALTER são comandos DDL relacionados à estrutura, não à adição direta dessa linha."
+  },
+  {
+    "id": "T04",
+    "domain": "T",
+    "topic": "SQL DDL e DML",
+    "level": "Intermediária",
+    "prompt": "Uma integração deve atualizar vendas existentes pelo identificador e inserir as novas em uma única operação Delta. Qual instrução é indicada?",
+    "options": [
+      "MERGE INTO",
+      "INSERT OVERWRITE sempre",
+      "ALTER TABLE",
+      "TRUNCATE TABLE"
+    ],
+    "explanation": "MERGE INTO permite combinar registros da origem e destino de acordo com condições de correspondência, implementando upsert e outras ações."
+  },
+  {
+    "id": "T05",
+    "domain": "T",
+    "topic": "MERGE",
+    "level": "Aplicada",
+    "prompt": "A tabela de origem de um MERGE possui várias linhas para o mesmo identificador alvo, com timestamps diferentes. Qual etapa reduz ambiguidade na atualização?",
+    "options": [
+      "Selecionar uma única linha determinística por chave antes do MERGE, conforme regra de negócio",
+      "Fazer MERGE sem condição ON",
+      "Aumentar o número de partições e manter todas as linhas conflitantes",
+      "Usar CROSS JOIN para simular múltiplas atualizações"
+    ],
+    "explanation": "Múltiplas linhas de origem correspondentes ao mesmo alvo podem tornar a operação ambígua. Deduplicar por chave e critério determinístico antes do MERGE é adequado."
+  },
+  {
+    "id": "T06",
+    "domain": "T",
+    "topic": "Delta time travel",
+    "level": "Intermediária",
+    "prompt": "Uma tabela Delta sofreu uma atualização incorreta e o time deseja consultar o snapshot da versão 18 para investigação. Qual consulta é apropriada?",
+    "options": [
+      "SELECT * FROM vendas VERSION AS OF 18",
+      "SELECT * FROM vendas WHERE version = 18, mesmo sem essa coluna",
+      "VACUUM vendas VERSION 18",
+      "ALTER TABLE vendas SET VERSION = 18"
+    ],
+    "explanation": "Time travel permite consultar uma versão histórica, sujeito à retenção de arquivos e logs necessários. Consultar a versão não altera o estado atual."
+  },
+  {
+    "id": "T07",
+    "domain": "T",
+    "topic": "PySpark: colunas",
+    "level": "Fundamental",
+    "prompt": "Em um DataFrame df, é necessário criar total = quantidade multiplicada por preco, preservando as demais colunas. Qual expressão usar, assumindo funções importadas?",
+    "options": [
+      "df.withColumn(\"total\", F.col(\"quantidade\") * F.col(\"preco\"))",
+      "df.groupBy(\"total\").sum(\"quantidade\")",
+      "df.drop(\"quantidade\", \"preco\")",
+      "df.withColumnRenamed(\"quantidade\", \"total\")"
+    ],
+    "explanation": "withColumn adiciona ou substitui uma coluna usando uma expressão; os demais campos são preservados."
+  },
+  {
+    "id": "T08",
+    "domain": "T",
+    "topic": "PySpark: nulos",
+    "level": "Intermediária",
+    "prompt": "Uma coluna desconto possui valores nulos que devem ser substituídos por 0, sem alterar as demais colunas. Qual solução é apropriada?",
+    "options": [
+      "df.fillna({\"desconto\": 0})",
+      "df.dropna()",
+      "df.fillna(0) sem selecionar colunas, quando todas as outras devem permanecer inalteradas",
+      "df.drop(\"desconto\")"
+    ],
+    "explanation": "fillna com um dicionário restringe a substituição aos campos indicados; dropna removeria linhas, o que não foi solicitado."
+  },
+  {
+    "id": "T09",
+    "domain": "T",
+    "topic": "SQL: conversão",
+    "level": "Aplicada",
+    "prompt": "A Silver deve converter a coluna texto quantidade para INT, transformando valores inválidos em NULL para posterior tratamento. Qual função SQL é apropriada?",
+    "options": [
+      "TRY_CAST(quantidade AS INT)",
+      "CAST(quantidade AS INT) assumindo que sempre tolera erro",
+      "COUNT(quantidade)",
+      "TRIM(quantidade) sem conversão"
+    ],
+    "explanation": "TRY_CAST retorna NULL para valores que não podem ser convertidos em tipos compatíveis com a operação, permitindo identificar e tratar registros inválidos."
+  },
+  {
+    "id": "T10",
+    "domain": "T",
+    "topic": "PySpark: joins",
+    "level": "Fundamental",
+    "prompt": "A tabela pedidos deve preservar todos os pedidos, mesmo quando não há correspondência em clientes. Qual tipo de join usar com pedidos à esquerda?",
+    "options": [
+      "Left outer join",
+      "Inner join",
+      "Left anti join",
+      "Cross join"
+    ],
+    "explanation": "Left outer preserva linhas da esquerda e preenche com nulos as colunas da direita quando não há correspondência."
+  },
+  {
+    "id": "T11",
+    "domain": "T",
+    "topic": "PySpark: joins",
+    "level": "Aplicada",
+    "prompt": "Um DataFrame de eventos contém chaves de produtos que podem não existir na dimensão. Qual join retorna somente os eventos sem produto correspondente?",
+    "options": [
+      "Left anti join",
+      "Left outer join sem filtro",
+      "Inner join",
+      "Cross join"
+    ],
+    "explanation": "Left anti retorna as linhas da esquerda para as quais não existe correspondência à direita, ideal para localizar órfãos."
+  },
+  {
+    "id": "T12",
+    "domain": "T",
+    "topic": "PySpark: joins",
+    "level": "Aplicada",
+    "prompt": "Uma tabela de fatos com bilhões de linhas deve ser associada a uma pequena dimensão que cabe com segurança na memória de cada executor. Qual estratégia pode evitar o shuffle da tabela grande?",
+    "options": [
+      "Broadcast da dimensão pequena",
+      "Repartition(1) em ambos os DataFrames",
+      "Cross join de todos os registros",
+      "Coalesce(1) antes de qualquer join"
+    ],
+    "explanation": "Broadcast join distribui a pequena relação aos executores, evitando redistribuição da grande relação. A memória disponível e o plano de execução precisam ser considerados."
+  },
+  {
+    "id": "T13",
+    "domain": "T",
+    "topic": "PySpark: joins",
+    "level": "Intermediária",
+    "prompt": "df1 e df2 têm as mesmas colunas id_loja e data. É preciso um inner join por ambas. Qual chamada realiza essa condição?",
+    "options": [
+      "df1.join(df2, [\"id_loja\", \"data\"], \"inner\")",
+      "df1.join(df2, \"id_loja\", \"inner\")",
+      "df1.union(df2)",
+      "df1.crossJoin(df2)"
+    ],
+    "explanation": "Ao fornecer uma lista de nomes de colunas comuns ao join, todas as chaves indicadas participam da condição de igualdade."
+  },
+  {
+    "id": "T14",
+    "domain": "T",
+    "topic": "SQL: UNION",
+    "level": "Intermediária",
+    "prompt": "Duas tabelas com colunas compatíveis devem ser combinadas preservando todas as ocorrências, inclusive linhas repetidas. Qual operador SQL usar?",
+    "options": [
+      "UNION ALL",
+      "UNION",
+      "INTERSECT",
+      "EXCEPT"
+    ],
+    "explanation": "UNION ALL concatena os conjuntos sem eliminar duplicatas. UNION aplica distinção de linhas no resultado."
+  },
+  {
+    "id": "T15",
+    "domain": "T",
+    "topic": "PySpark: unionByName",
+    "level": "Aplicada",
+    "prompt": "Dois DataFrames têm as mesmas colunas, mas em ordens diferentes. É necessário empilhar os registros sem trocar valores entre campos. Qual método usar?",
+    "options": [
+      "df1.unionByName(df2)",
+      "df1.union(df2) confiando na ordem atual",
+      "df1.join(df2, \"id\")",
+      "df1.crossJoin(df2)"
+    ],
+    "explanation": "unionByName alinha colunas pelo nome, ao contrário de union, que alinha por posição."
+  },
+  {
+    "id": "T16",
+    "domain": "T",
+    "topic": "PySpark: explode",
+    "level": "Intermediária",
+    "prompt": "Uma coluna array tags pode ser vazia ou nula. É necessário expandir os elementos preservando a linha original com valor nulo quando não houver elementos. Qual função usar?",
+    "options": [
+      "explode_outer",
+      "explode",
+      "collect_set",
+      "split"
+    ],
+    "explanation": "explode_outer preserva uma linha com NULL para arrays nulos ou vazios, ao contrário de explode."
+  },
+  {
+    "id": "T17",
+    "domain": "T",
+    "topic": "PySpark: agregação",
+    "level": "Fundamental",
+    "prompt": "Uma equipe quer totalizar o valor por categoria em um DataFrame. Qual expressão é correta?",
+    "options": [
+      "df.groupBy(\"categoria\").agg(F.sum(\"valor\").alias(\"total\"))",
+      "df.select(\"categoria\", \"valor\").distinct()",
+      "df.orderBy(\"categoria\").count()",
+      "df.filter(F.col(\"valor\") > 0)"
+    ],
+    "explanation": "groupBy define os grupos e agg calcula métricas por grupo. sum agrega os valores dentro de cada categoria."
+  },
+  {
+    "id": "T18",
+    "domain": "T",
+    "topic": "PySpark: count",
+    "level": "Intermediária",
+    "prompt": "O campo cliente contém valores A, A, B e NULL. Qual resultado esperado de COUNT(DISTINCT cliente) no SQL?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "explanation": "COUNT DISTINCT de uma única coluna conta valores distintos não nulos. A repetição de A não aumenta a contagem e NULL é ignorado."
+  },
+  {
+    "id": "T19",
+    "domain": "T",
+    "topic": "PySpark: cardinalidade",
+    "level": "Aplicada",
+    "prompt": "Uma métrica de cardinalidade em bilhões de eventos admite pequena margem de erro para reduzir custo computacional. Qual agregação oferece estimativa de distintos?",
+    "options": [
+      "approx_count_distinct",
+      "count(\"*\")",
+      "mean",
+      "collect_list"
+    ],
+    "explanation": "approx_count_distinct estima a cardinalidade com uma estrutura probabilística; para valores exatos, é preciso utilizar uma contagem distinta exata."
+  },
+  {
+    "id": "T20",
+    "domain": "T",
+    "topic": "PySpark: deduplicação",
+    "level": "Intermediária",
+    "prompt": "Uma tabela contém duplicatas exatas de linhas inteiras. Qual método retorna apenas uma ocorrência de cada combinação de valores?",
+    "options": [
+      "df.dropDuplicates()",
+      "df.na.drop()",
+      "df.drop(\"id\")",
+      "df.repartition(\"id\")"
+    ],
+    "explanation": "dropDuplicates sem subconjunto remove linhas duplicadas em todas as colunas. Com subset, deduplica pelas colunas fornecidas sem garantir qual linha não chave será escolhida."
+  },
+  {
+    "id": "T21",
+    "domain": "T",
+    "topic": "Window functions",
+    "level": "Aplicada",
+    "prompt": "Para preservar o evento mais recente por id, com desempate pelo identificador técnico event_id, qual estratégia é apropriada?",
+    "options": [
+      "row_number sobre Window.partitionBy(\"id\").orderBy(F.desc(\"ts\"), F.desc(\"event_id\")), filtrando rn=1",
+      "dropDuplicates([\"id\"]) e assumir que sempre fica o último",
+      "groupBy(\"id\").count()",
+      "orderBy(\"ts\").limit(1) para o conjunto inteiro"
+    ],
+    "explanation": "Uma janela por chave com ordenação determinística e row_number permite preservar uma linha por grupo segundo o critério de negócio."
+  },
+  {
+    "id": "T22",
+    "domain": "T",
+    "topic": "Qualidade de dados",
+    "level": "Aplicada",
+    "prompt": "Uma Silver deve garantir que id_pedido não seja nulo, mas a equipe também quer investigar problemas de origem. Qual desenho é adequado?",
+    "options": [
+      "Validar a regra, separar registros rejeitados para análise e monitorar contagens de erro",
+      "Apagar silenciosamente todos os dados da Bronze",
+      "Substituir toda chave nula pelo mesmo valor válido",
+      "Executar OPTIMIZE e assumir que a regra é garantida"
+    ],
+    "explanation": "Qualidade requer regras explícitas, tratamento de violações e observabilidade. Preservar evidências permite estudar causas e reprocessar."
+  },
+  {
+    "id": "T23",
+    "domain": "T",
+    "topic": "Lakeflow Declarative Pipelines",
+    "level": "Intermediária",
+    "prompt": "Em um pipeline declarativo, uma expectation deve registrar métricas de registros inválidos e descartá-los do dataset de saída. Qual comportamento é apropriado?",
+    "options": [
+      "EXPECT ... ON VIOLATION DROP ROW",
+      "EXPECT ... ON VIOLATION FAIL UPDATE",
+      "Somente uma cláusula ORDER BY",
+      "Uma expectativa que apenas monitora e não descarta"
+    ],
+    "explanation": "O comportamento DROP ROW descarta registros que violam a condição e coleta métricas. FAIL UPDATE interrompe a atualização; uma expectation sem ação pode preservar inválidos."
+  },
+  {
+    "id": "T24",
+    "domain": "T",
+    "topic": "Views",
+    "level": "Intermediária",
+    "prompt": "Analistas querem uma consulta reutilizável que reflita os dados atuais das tabelas subjacentes, sem armazenar fisicamente o resultado da consulta comum. Qual objeto escolher?",
+    "options": [
+      "View",
+      "Materialized view",
+      "Tabela de snapshot criada diariamente",
+      "Volume"
+    ],
+    "explanation": "Uma view comum armazena a definição da consulta e calcula o resultado quando consultada, sujeito às otimizações e caches aplicáveis."
+  },
+  {
+    "id": "T25",
+    "domain": "T",
+    "topic": "Materialized views",
+    "level": "Aplicada",
+    "prompt": "Uma agregação de vendas é usada frequentemente por dashboards; a equipe aceita atualizações por refresh em vez de recalcular toda a agregação em toda consulta. Qual objeto é mais apropriado?",
+    "options": [
+      "Materialized view",
+      "View comum sem materialização",
+      "Arquivo CSV local",
+      "External location sem tabela"
+    ],
+    "explanation": "Materialized views mantêm resultados materializados de consultas e são atualizadas segundo o mecanismo de refresh configurado; nem toda consulta suporta atualização incremental."
+  },
+  {
+    "id": "T26",
+    "domain": "T",
+    "topic": "Streaming tables",
+    "level": "Intermediária",
+    "prompt": "Uma Gold consome eventos incrementalmente e deve manter resultados processados em um objeto de tabela suportado por pipelines declarativos. Qual objeto avaliar?",
+    "options": [
+      "Streaming table",
+      "View temporária de sessão",
+      "Share sem objeto de dados",
+      "Warehouse"
+    ],
+    "explanation": "Streaming tables persistem resultados de processamento incremental. A escolha em relação a views materializadas depende da semântica de atualização e da consulta."
+  },
+  {
+    "id": "T27",
+    "domain": "T",
+    "topic": "Spark tuning",
+    "level": "Intermediária",
+    "prompt": "Qual parâmetro controla o número padrão de partições de shuffle em operações Spark SQL, como agregações e joins, antes de ajustes adaptativos?",
+    "options": [
+      "spark.sql.shuffle.partitions",
+      "spark.executor.memory",
+      "cloudFiles.schemaLocation",
+      "spark.sql.warehouse.dir exclusivamente"
+    ],
+    "explanation": "spark.sql.shuffle.partitions configura partições de shuffle para operações SQL/DataFrame. Adaptive Query Execution pode ajustar partições durante a execução."
+  },
+  {
+    "id": "T28",
+    "domain": "T",
+    "topic": "Spark tuning",
+    "level": "Aplicada",
+    "prompt": "Uma agregação cria milhares de partições minúsculas, resultando em overhead de agendamento. Qual intervenção é razoável?",
+    "options": [
+      "Avaliar redução das partições de shuffle e medir novamente o tempo e os recursos",
+      "Sempre aumentar spark.sql.shuffle.partitions para o maior valor possível",
+      "Desabilitar todo paralelismo usando collect em produção",
+      "Aumentar a retenção de histórico da tabela Delta"
+    ],
+    "explanation": "Partições em excesso geram overhead. O número adequado depende do volume e compute; ajustes devem ser validados empiricamente."
+  },
+  {
+    "id": "T29",
+    "domain": "T",
+    "topic": "Spark tuning",
+    "level": "Intermediária",
+    "prompt": "Uma dimensão está dentro do limite de memória e o Spark não selecionou automaticamente broadcast. Qual configuração influencia o limite de tamanho estimado para broadcast automático?",
+    "options": [
+      "spark.sql.autoBroadcastJoinThreshold",
+      "spark.driver.maxResultSize exclusivamente",
+      "spark.sql.shuffle.partitions",
+      "spark.default.parallelism exclusivamente"
+    ],
+    "explanation": "O limite autoBroadcastJoinThreshold influencia a escolha de broadcast automático, sujeito à estimativa de tamanho, plano e outros fatores."
+  },
+  {
+    "id": "T30",
+    "domain": "T",
+    "topic": "SQL: agregações e filtros",
+    "level": "Aplicada",
+    "prompt": "Um relatório precisa listar regiões cuja soma de valor seja maior que 10000. Qual consulta filtra corretamente o resultado agregado?",
+    "options": [
+      "SELECT regiao, SUM(valor) AS total FROM vendas GROUP BY regiao HAVING SUM(valor) > 10000",
+      "SELECT regiao, SUM(valor) FROM vendas WHERE SUM(valor) > 10000 GROUP BY regiao",
+      "SELECT regiao FROM vendas WHERE valor > 10000",
+      "SELECT regiao, SUM(valor) FROM vendas GROUP BY valor"
+    ],
+    "explanation": "HAVING filtra grupos após a agregação, enquanto WHERE filtra linhas antes do GROUP BY."
+  },
+  {
+    "id": "J01",
+    "domain": "J",
+    "topic": "DAG e dependências",
+    "level": "Fundamental",
+    "prompt": "Em um Lakeflow Job, uma tarefa silver deve iniciar somente após o sucesso da tarefa bronze. Qual configuração representa essa relação?",
+    "options": [
+      "Adicionar bronze como dependência de silver",
+      "Agendar as duas no mesmo minuto sem dependências",
+      "Colocar ambas em clusters diferentes sem dependência",
+      "Criar uma nova tabela com o nome bronze_silver"
+    ],
+    "explanation": "Dependências em um DAG garantem a ordem definida entre tarefas, e as condições de execução determinam quando uma tarefa dependente inicia."
+  },
+  {
+    "id": "J02",
+    "domain": "J",
+    "topic": "DAG e paralelismo",
+    "level": "Aplicada",
+    "prompt": "Duas tarefas independentes limpam fontes distintas. Uma terceira consolida as duas quando ambas terminam com sucesso. Qual desenho é ideal?",
+    "options": [
+      "Executar as duas tarefas independentes em paralelo e configurar a consolidação como dependente de ambas",
+      "Executar a consolidação antes de todas",
+      "Criar três agendamentos sem dependências",
+      "Configurar uma dependência circular entre as tarefas"
+    ],
+    "explanation": "Um DAG permite paralelismo entre tarefas independentes e impõe que a consolidação aguarde suas dependências."
+  },
+  {
+    "id": "J03",
+    "domain": "J",
+    "topic": "Tipos de tarefa",
+    "level": "Fundamental",
+    "prompt": "Um pipeline Lakeflow Spark Declarative Pipelines já foi configurado e precisa ser atualizado junto a outros passos de um job. Qual tipo de tarefa usar?",
+    "options": [
+      "Pipeline task",
+      "Dashboard task",
+      "SQL query exclusivamente",
+      "Git commit task"
+    ],
+    "explanation": "A pipeline task dispara uma atualização de um pipeline configurado e permite integrá-lo ao grafo de dependências do job."
+  },
+  {
+    "id": "J04",
+    "domain": "J",
+    "topic": "Tipos de tarefa",
+    "level": "Intermediária",
+    "prompt": "Após atualizar a Gold, uma equipe precisa programar uma consulta SQL de verificação no job. Qual tipo de tarefa é apropriado?",
+    "options": [
+      "SQL task configurada para a consulta",
+      "Notebook task vazia",
+      "File arrival trigger como tarefa",
+      "Compute policy como tarefa"
+    ],
+    "explanation": "Uma tarefa SQL permite executar consultas SQL configuradas, integrando-as à sequência do job."
+  },
+  {
+    "id": "J05",
+    "domain": "J",
+    "topic": "Retries",
+    "level": "Aplicada",
+    "prompt": "Uma API apresenta falhas transitórias. Uma tarefa de extração idempotente deve tentar novamente antes de marcar a execução definitivamente como falha. Qual configuração usar?",
+    "options": [
+      "Retries com intervalo adequado e limite de tentativas",
+      "Agendamento a cada segundo sem limite",
+      "Run if = All done para ignorar qualquer falha",
+      "Desativar todos os logs"
+    ],
+    "explanation": "Retries são úteis para falhas transitórias. A tarefa deve ser idempotente e o número de retentativas e intervalo precisam respeitar as características da origem."
+  },
+  {
+    "id": "J06",
+    "domain": "J",
+    "topic": "Timeout",
+    "level": "Intermediária",
+    "prompt": "Um job pode ficar travado indefinidamente aguardando uma dependência externa. Qual controle é apropriado para limitar a duração dessa tarefa?",
+    "options": [
+      "Configurar timeout na tarefa ou no job, conforme necessidade",
+      "Criar uma tabela com TTL para a tarefa",
+      "Executar VACUUM após cada minuto",
+      "Aumentar o número de catálogos"
+    ],
+    "explanation": "Timeout limita o tempo de execução permitido e evita que um processamento problemático continue indefinidamente."
+  },
+  {
+    "id": "J07",
+    "domain": "J",
+    "topic": "Run if",
+    "level": "Aplicada",
+    "prompt": "Uma tarefa de limpeza deve rodar após as tarefas anteriores terminarem, mesmo que alguma delas falhe, para coletar diagnósticos. Qual condição de execução usar?",
+    "options": [
+      "All done",
+      "All succeeded",
+      "At least one succeeded exclusivamente",
+      "Executar antes das tarefas anteriores"
+    ],
+    "explanation": "All done permite executar quando as dependências terminarem, independentemente do sucesso, respeitando o comportamento de dependências e estados do job."
+  },
+  {
+    "id": "J08",
+    "domain": "J",
+    "topic": "If/else task",
+    "level": "Aplicada",
+    "prompt": "Um job deve executar o caminho de publicação apenas se uma métrica de registros inválidos estiver abaixo de um limite. Qual mecanismo de orquestração é adequado?",
+    "options": [
+      "If/else condition task usando valor produzido pela etapa de validação",
+      "File arrival trigger exclusivamente",
+      "Agendar a publicação sempre antes de validar",
+      "Clonar o catálogo para cada possível resultado"
+    ],
+    "explanation": "Uma tarefa condicional permite avaliar uma expressão e direcionar a execução para branches conforme seu resultado."
+  },
+  {
+    "id": "J09",
+    "domain": "J",
+    "topic": "For each task",
+    "level": "Aplicada",
+    "prompt": "Um pipeline precisa executar a mesma lógica para cada região de uma lista, potencialmente de forma concorrente. Qual recurso de Jobs atende?",
+    "options": [
+      "For each task parametrizada pela lista de regiões",
+      "Um loop infinito no cluster do driver",
+      "SQL Warehouse com uma consulta DROP",
+      "Uma condição de igualdade sem iteração"
+    ],
+    "explanation": "For each permite executar uma tarefa aninhada para cada elemento de uma coleção e configurar concorrência de acordo com o workload."
+  },
+  {
+    "id": "J10",
+    "domain": "J",
+    "topic": "Parâmetros",
+    "level": "Intermediária",
+    "prompt": "O mesmo job deve executar para datas distintas, sem alterar o notebook a cada rodada. Qual prática usar?",
+    "options": [
+      "Definir parâmetros do job/tarefa e consumi-los no código, por exemplo via widgets quando aplicável",
+      "Editar a data diretamente no código antes de cada execução",
+      "Criar um catálogo por dia",
+      "Alterar o nome do cluster para informar a data"
+    ],
+    "explanation": "Parâmetros tornam workloads reutilizáveis e permitem usar a mesma lógica em execuções diferentes, inclusive reprocessamentos."
+  },
+  {
+    "id": "J11",
+    "domain": "J",
+    "topic": "Task values",
+    "level": "Aplicada",
+    "prompt": "Uma tarefa calcula a quantidade de arquivos esperados e uma condição posterior precisa consumir o valor. Qual mecanismo fornece essa comunicação no job?",
+    "options": [
+      "Publicar um task value e referenciá-lo na etapa dependente",
+      "Gravar o valor apenas em uma variável Python local",
+      "Renomear o notebook para incluir o número",
+      "Alterar a permissão do catálogo"
+    ],
+    "explanation": "Task values permitem que tarefas transmitam pequenos resultados de controle para outras etapas no mesmo job."
+  },
+  {
+    "id": "J12",
+    "domain": "J",
+    "topic": "Triggers",
+    "level": "Fundamental",
+    "prompt": "Um relatório deve atualizar todos os dias às 06h, mesmo quando não chegam novos arquivos. Qual trigger está mais alinhado?",
+    "options": [
+      "Scheduled trigger",
+      "File arrival trigger",
+      "Table update trigger exclusivamente",
+      "Trigger manual obrigatório"
+    ],
+    "explanation": "Agendamento baseado em tempo é adequado quando a execução precisa ocorrer em um horário específico independentemente de eventos de dados."
+  },
+  {
+    "id": "J13",
+    "domain": "J",
+    "topic": "Triggers",
+    "level": "Aplicada",
+    "prompt": "Uma equipe deseja iniciar a ingestão quando novos arquivos chegarem a uma localização de armazenamento suportada, reduzindo execuções sem dados. Qual trigger avaliar?",
+    "options": [
+      "File arrival trigger",
+      "Agendamento sempre a cada minuto",
+      "Trigger de alteração de branch Git",
+      "Trigger de mudança de permissão"
+    ],
+    "explanation": "File arrival trigger inicia execuções de acordo com chegada de arquivos conforme configuração suportada; a lógica de ingestão ainda precisa controlar incrementalidade."
+  },
+  {
+    "id": "J14",
+    "domain": "J",
+    "topic": "Triggers",
+    "level": "Aplicada",
+    "prompt": "A publicação de Gold deve ocorrer somente após a atualização de uma tabela de origem suportada, independentemente do horário. Qual mecanismo avaliar?",
+    "options": [
+      "Table update trigger",
+      "Agendamento fixo diário obrigatoriamente",
+      "Task retry",
+      "Timeout do warehouse"
+    ],
+    "explanation": "Table update trigger permite execução orientada à atualização de tabelas quando a capacidade é suportada/configurada, evitando depender apenas de horários."
+  },
+  {
+    "id": "J15",
+    "domain": "J",
+    "topic": "Agendamento e fuso",
+    "level": "Intermediária",
+    "prompt": "Um job diário deve executar às 08:00 no horário local do negócio. Qual detalhe é importante na configuração do agendamento?",
+    "options": [
+      "Definir e verificar o fuso horário do cron/agendamento",
+      "Usar sempre UTC sem confirmar a conversão desejada",
+      "Configurar o horário em um comentário do notebook",
+      "Ajustar a timezone de cada tabela Delta"
+    ],
+    "explanation": "O fuso do agendamento define como o horário é interpretado. Deve ser verificado especialmente em regiões com mudanças sazonais de horário."
+  },
+  {
+    "id": "J16",
+    "domain": "J",
+    "topic": "Concorrência",
+    "level": "Aplicada",
+    "prompt": "Um ETL é agendado a cada 15 min, mas algumas execuções duram 25 min. O destino não suporta sobreposição segura. Qual controle é apropriado?",
+    "options": [
+      "Limitar a concorrência de execuções e planejar fila, frequência e idempotência",
+      "Aumentar concorrência sem limite",
+      "Forçar duas execuções a compartilhar estado sem proteção",
+      "Eliminar todas as dependências do DAG"
+    ],
+    "explanation": "Limites de concorrência ajudam a evitar sobreposição. A política de fila ou execução deve ser escolhida conforme SLA, consistência e atrasos tolerados."
+  },
+  {
+    "id": "J17",
+    "domain": "J",
+    "topic": "Repair run",
+    "level": "Aplicada",
+    "prompt": "Em um job com várias tarefas, as primeiras etapas concluíram com sucesso e uma etapa posterior falhou. Após corrigir a causa, a equipe deseja retomar tarefas afetadas sem repetir desnecessariamente as etapas válidas. Qual recurso usar?",
+    "options": [
+      "Repair run, selecionando as tarefas necessárias e revisando dependências",
+      "Excluir a execução do histórico",
+      "Criar um novo catálogo",
+      "Executar VACUUM para marcar o job como reparado"
+    ],
+    "explanation": "Repair run permite reexecutar tarefas selecionadas falhas e dependentes em jobs multitarefa, preservando o histórico da execução original."
+  },
+  {
+    "id": "J18",
+    "domain": "J",
+    "topic": "Notificações",
+    "level": "Intermediária",
+    "prompt": "O time de operações deve receber aviso quando um job crítico falhar. Qual configuração é adequada?",
+    "options": [
+      "Configurar notificações de falha do job ou tarefa para destinos suportados",
+      "Conceder SELECT em todas as tabelas",
+      "Criar um dashboard sem atualização nem alertas",
+      "Gravar a senha do operador em uma variável"
+    ],
+    "explanation": "Notificações configuradas no job/tarefa sinalizam eventos como falhas ou duração excessiva, permitindo resposta operacional."
+  },
+  {
+    "id": "J19",
+    "domain": "J",
+    "topic": "Run as",
+    "level": "Aplicada",
+    "prompt": "Um job de produção não deve depender de uma conta pessoal que pode ser desativada. Qual identidade de execução é recomendável?",
+    "options": [
+      "Uma identidade de serviço autorizada com os privilégios mínimos necessários",
+      "O proprietário de todas as tabelas com privilégios irrestritos por padrão",
+      "Uma identidade anônima",
+      "A conta de qualquer usuário aleatório do workspace"
+    ],
+    "explanation": "Identidades de serviço reduzem a dependência de usuários pessoais. A configuração run as e os privilégios devem abranger apenas as operações necessárias."
+  },
+  {
+    "id": "J20",
+    "domain": "J",
+    "topic": "Isolamento de compute",
+    "level": "Aplicada",
+    "prompt": "Dois jobs têm bibliotecas Python incompatíveis e exigem estabilidade em produção. Qual desenho reduz interferência entre workloads?",
+    "options": [
+      "Usar configurações de compute e dependências isoladas conforme o workload",
+      "Instalar todas as bibliotecas na mesma versão arbitrariamente",
+      "Alterar dependências no meio da execução do outro job",
+      "Executar ambos usando um único ambiente sem controlar runtime"
+    ],
+    "explanation": "Isolamento de compute e versões explícitas de dependências evitam conflitos e favorecem reprodutibilidade."
+  },
+  {
+    "id": "J21",
+    "domain": "J",
+    "topic": "Semântica de falhas",
+    "level": "Intermediária",
+    "prompt": "Um job tem ingestão -> transformação -> publicação. Ingestão falha e transformação exige sucesso da ingestão. O que deve ocorrer com transformação?",
+    "options": [
+      "Não deve executar normalmente, pois sua condição de dependência não foi atendida",
+      "Deve executar antes da ingestão terminar",
+      "Deve publicar a Gold automaticamente",
+      "Deve marcar ingestão como bem-sucedida sem correção"
+    ],
+    "explanation": "A condição de execução padrão de sucesso impede tarefas downstream de rodarem quando as dependências requeridas falham."
+  },
+  {
+    "id": "C01",
+    "domain": "C",
+    "topic": "Git folders",
+    "level": "Fundamental",
+    "prompt": "Uma engenheira precisa desenvolver uma alteração sem modificar diretamente a branch principal de produção. Qual fluxo é apropriado?",
+    "options": [
+      "Criar uma branch de trabalho, realizar commits, push e abrir pull request",
+      "Editar a branch principal diretamente sem histórico",
+      "Exportar arquivos manualmente e apagar o repositório",
+      "Criar um cluster diferente para substituir o Git"
+    ],
+    "explanation": "Branches e pull requests permitem revisão, teste e integração controlada das alterações."
+  },
+  {
+    "id": "C02",
+    "domain": "C",
+    "topic": "Git folders",
+    "level": "Intermediária",
+    "prompt": "Depois de editar código em uma Git folder, a engenheira deseja disponibilizar o commit no repositório remoto. Qual operação é necessária após o commit local?",
+    "options": [
+      "Push",
+      "Pull exclusivamente",
+      "Checkout de outra branch sem push",
+      "VACUUM"
+    ],
+    "explanation": "Push envia commits locais ao remoto. Pull traz alterações do remoto e checkout/switch troca a branch em uso."
+  },
+  {
+    "id": "C03",
+    "domain": "C",
+    "topic": "Git e PR",
+    "level": "Aplicada",
+    "prompt": "Uma alteração foi aprovada em desenvolvimento, mas precisa passar por validação antes da promoção. Qual processo protege a branch principal?",
+    "options": [
+      "Pull request com verificações e aprovação, conforme política de branch",
+      "Push direto sem testes",
+      "Copiar células manualmente entre workspaces sem controle",
+      "Compartilhar credenciais do usuário que aprova"
+    ],
+    "explanation": "Pull requests e regras de proteção da branch ajudam a impor revisão e checks antes do merge."
+  },
+  {
+    "id": "C04",
+    "domain": "C",
+    "topic": "Bundles",
+    "level": "Fundamental",
+    "prompt": "Qual recurso permite definir, empacotar e implantar jobs e pipelines como código de configuração, com integração ao CLI?",
+    "options": [
+      "Declarative Automation Bundles (anteriormente Databricks Asset Bundles)",
+      "Delta Lake Time Travel",
+      "SQL Warehouse Query Profile",
+      "Auto Loader Schema Location"
+    ],
+    "explanation": "Bundles descrevem recursos e configurações de projetos em arquivos versionáveis e permitem deploy e automação via Databricks CLI."
+  },
+  {
+    "id": "C05",
+    "domain": "C",
+    "topic": "Bundles: targets",
+    "level": "Aplicada",
+    "prompt": "O mesmo código deve ser implantado em dev e prod, usando configurações distintas de workspace e recursos. Qual recurso do bundle atende?",
+    "options": [
+      "Targets específicos com overrides de configuração",
+      "Duplicar todo o código em branches permanentes sem reutilização",
+      "Salvar senhas em variáveis de código",
+      "Trocar a tabela manualmente após cada deploy"
+    ],
+    "explanation": "Targets permitem representar ambientes distintos e sobrescrever configurações sem duplicar o projeto inteiro."
+  },
+  {
+    "id": "C06",
+    "domain": "C",
+    "topic": "Bundles: variáveis",
+    "level": "Intermediária",
+    "prompt": "Uma configuração de job usa catálogos diferentes em dev e prod. Qual abordagem favorece reuso do mesmo projeto?",
+    "options": [
+      "Definir variável no bundle e configurá-la por target, referenciando-a nos recursos",
+      "Hard-code do catálogo prod em todos os notebooks",
+      "Recriar o bundle desde o início a cada execução",
+      "Alterar o nome da branch para armazenar o catálogo sem parâmetro"
+    ],
+    "explanation": "Variáveis de bundle permitem parametrizar configurações e targets podem sobrescrever valores conforme o ambiente."
+  },
+  {
+    "id": "C07",
+    "domain": "C",
+    "topic": "CLI",
+    "level": "Fundamental",
+    "prompt": "Qual comando valida a configuração de um bundle para o target dev antes de implantá-lo?",
+    "options": [
+      "databricks bundle validate -t dev",
+      "databricks bundle delete -t dev",
+      "databricks bundle execute-sql -t dev",
+      "databricks validate table dev"
+    ],
+    "explanation": "bundle validate verifica a configuração resolvida de um projeto de bundle, incluindo o target, antes do deploy."
+  },
+  {
+    "id": "C08",
+    "domain": "C",
+    "topic": "CLI",
+    "level": "Intermediária",
+    "prompt": "Após validar o bundle, qual comando implanta os recursos configurados no target prod?",
+    "options": [
+      "databricks bundle deploy -t prod",
+      "databricks bundle validate -t prod exclusivamente",
+      "databricks jobs list -t prod",
+      "databricks bundle commit -t prod"
+    ],
+    "explanation": "bundle deploy usa a configuração do target para implantar e atualizar recursos declarados no workspace de destino."
+  },
+  {
+    "id": "C09",
+    "domain": "C",
+    "topic": "CLI",
+    "level": "Intermediária",
+    "prompt": "Um job já implantado está definido no bundle com a chave etl_diario. A equipe quer executar esse recurso no target test. Qual comando usar?",
+    "options": [
+      "databricks bundle run -t test etl_diario",
+      "databricks bundle push -t test etl_diario",
+      "databricks bundle validate etl_diario --run",
+      "databricks delta run etl_diario"
+    ],
+    "explanation": "bundle run permite executar um recurso compatível do bundle, como um job implantado, usando sua chave de recurso e o target correspondente."
+  },
+  {
+    "id": "C10",
+    "domain": "C",
+    "topic": "CI/CD",
+    "level": "Aplicada",
+    "prompt": "Uma pipeline de CI/CD deve testar a configuração do bundle, implantar apenas quando aprovada e evitar credenciais pessoais. Qual sequência é melhor?",
+    "options": [
+      "Testes e validação, aprovação quando exigida, autenticação de serviço e deploy no target correto",
+      "Implantar diretamente em produção, testar depois e registrar tokens no log",
+      "Excluir o repositório após cada teste",
+      "Executar todos os testes somente no notebook pessoal sem versionamento"
+    ],
+    "explanation": "Uma pipeline confiável combina validação/testes, controles de mudança, autenticação segura e implantação no ambiente explicitamente selecionado."
+  },
+  {
+    "id": "C11",
+    "domain": "C",
+    "topic": "Configuração de ambiente",
+    "level": "Aplicada",
+    "prompt": "Um segredo é necessário para acessar um sistema externo em produção. Qual opção é mais adequada em CI/CD?",
+    "options": [
+      "Configurar acesso por mecanismo seguro de autenticação/secrets e referenciar credenciais sem versioná-las",
+      "Adicionar token em databricks.yml no repositório público",
+      "Copiar senha para o README de deploy",
+      "Usar o mesmo token pessoal para todos os ambientes sem rotação"
+    ],
+    "explanation": "Credenciais não devem ser registradas em controle de versão. Use identidade/autenticação apropriada e gerenciadores de segredos conforme a plataforma."
+  },
+  {
+    "id": "C12",
+    "domain": "C",
+    "topic": "Infraestrutura declarativa",
+    "level": "Aplicada",
+    "prompt": "Uma engenheira altera a configuração de uma tarefa diretamente na UI de produção, embora o job seja administrado por bundle. Qual risco deve considerar?",
+    "options": [
+      "Divergência entre configuração real e código versionado, que pode ser sobrescrita em um novo deploy",
+      "Conversão automática do job para uma tabela Delta",
+      "O Git fará commit da alteração de UI automaticamente em todos os projetos",
+      "A alteração torna a configuração imutável"
+    ],
+    "explanation": "Quando recursos são geridos como código, mudanças manuais podem causar drift. O fluxo recomendado é modificar a definição versionada e implantar pelo pipeline."
+  },
+  {
+    "id": "O01",
+    "domain": "O",
+    "topic": "Spark UI",
+    "level": "Fundamental",
+    "prompt": "Uma tarefa Spark demora muito mais que o esperado durante um join. Qual ferramenta oferece métricas por stage, tasks e execução para investigar o plano e os gargalos?",
+    "options": [
+      "Spark UI",
+      "Git commit history exclusivamente",
+      "Unity Catalog grants",
+      "File arrival trigger"
+    ],
+    "explanation": "Spark UI permite analisar jobs, stages, tasks, SQL executions e métricas de shuffle, spill e duração para identificar gargalos."
+  },
+  {
+    "id": "O02",
+    "domain": "O",
+    "topic": "Data skew",
+    "level": "Aplicada",
+    "prompt": "Em um stage, a maioria das tasks termina rapidamente, mas poucas processam muito mais dados e demoram vários minutos. Qual causa é mais provável?",
+    "options": [
+      "Data skew, com distribuição desigual de registros entre partições",
+      "Erro de sintaxe do CREATE CATALOG",
+      "A ausência de uma pull request",
+      "A quantidade de linhas nulas ser sempre zero"
+    ],
+    "explanation": "Skew ocorre quando algumas partições concentram volume desproporcional, resultando em tasks lentas e gargalos. Examine distribuição por chave e métricas."
+  },
+  {
+    "id": "O03",
+    "domain": "O",
+    "topic": "Shuffle",
+    "level": "Intermediária",
+    "prompt": "Qual operação Spark geralmente pode causar redistribuição de dados entre executores?",
+    "options": [
+      "groupBy seguido de agregação por chave",
+      "select de uma coluna sem ordenar",
+      "filter simples por valor",
+      "withColumn adicionando uma constante"
+    ],
+    "explanation": "Agregações agrupadas normalmente exigem dados com a mesma chave em partições compatíveis, gerando shuffle quando necessário."
+  },
+  {
+    "id": "O04",
+    "domain": "O",
+    "topic": "Disk spilling",
+    "level": "Aplicada",
+    "prompt": "O Spark UI mostra elevado spill para disco durante uma agregação. Qual interpretação é apropriada?",
+    "options": [
+      "Parte dos dados intermediários excedeu a memória disponível para processamento e foi escrita em disco",
+      "Todas as tabelas foram automaticamente convertidas em CSV",
+      "O Unity Catalog bloqueou acesso aos arquivos",
+      "A consulta não executou nenhum shuffle e não gastou recursos"
+    ],
+    "explanation": "Spill ocorre quando estruturas de processamento precisam descarregar dados da memória para disco. Pode impactar desempenho; investigue partições, estratégia e memória."
+  },
+  {
+    "id": "O05",
+    "domain": "O",
+    "topic": "Driver OOM",
+    "level": "Aplicada",
+    "prompt": "Um notebook usa df.collect() em uma tabela muito grande e o driver falha por memória. Qual ajuste inicial é mais apropriado?",
+    "options": [
+      "Evitar trazer o dataset inteiro ao driver e processar ou gravar de forma distribuída",
+      "Aumentar o número de catálogos",
+      "Executar df.collect() duas vezes",
+      "Converter todas as tabelas em views"
+    ],
+    "explanation": "collect transfere os registros ao driver. Operações distribuídas, amostras limitadas e agregações permitem evitar sobrecarga desnecessária do driver."
+  },
+  {
+    "id": "O06",
+    "domain": "O",
+    "topic": "Executor OOM",
+    "level": "Aplicada",
+    "prompt": "Um join apresenta executor OOM após forçar broadcast de uma dimensão grande. O que deve ser investigado primeiro?",
+    "options": [
+      "Tamanho real da dimensão, plano de join e memória disponível; remover ou ajustar o broadcast quando inadequado",
+      "Criar um novo branch Git para a mesma consulta",
+      "Reduzir a retenção de auditoria",
+      "Executar VACUUM para recuperar memória do executor"
+    ],
+    "explanation": "Broadcast replica dados aos executores e demanda memória suficiente. Uma relação grande pode invalidar a escolha. Revise plano e métricas antes de ajustar."
+  },
+  {
+    "id": "O07",
+    "domain": "O",
+    "topic": "Run history",
+    "level": "Fundamental",
+    "prompt": "Para comparar a duração de um job atual com as últimas execuções e verificar taxa de falhas, que recurso usar?",
+    "options": [
+      "Run history do Lakeflow Jobs",
+      "Apenas SHOW TABLES",
+      "Somente a lista de usuários do Unity Catalog",
+      "Um arquivo CSV de configuração do Git"
+    ],
+    "explanation": "O histórico de execuções apresenta status e duração dos runs, possibilitando comparação com o comportamento esperado."
+  },
+  {
+    "id": "O08",
+    "domain": "O",
+    "topic": "DAG troubleshooting",
+    "level": "Aplicada",
+    "prompt": "Uma tarefa Gold aparece como não executada e uma dependência Silver está marcada como falha. Qual próxima ação é mais útil?",
+    "options": [
+      "Inspecionar o erro e logs da Silver que bloqueou a Gold",
+      "Aumentar o compute da Gold antes de identificar a causa",
+      "Apagar o catálogo Gold",
+      "Reexecutar todos os jobs da organização"
+    ],
+    "explanation": "O DAG indica a cadeia de dependências. Investigar a falha upstream é prioritário para corrigir a causa raiz."
+  },
+  {
+    "id": "O09",
+    "domain": "O",
+    "topic": "Inicialização do compute",
+    "level": "Intermediária",
+    "prompt": "Um job falha antes de executar o notebook porque a inicialização do compute não termina. O que examinar primeiro?",
+    "options": [
+      "Detalhes do erro de startup, eventos do compute, políticas, quotas e bibliotecas de inicialização",
+      "Somente o filtro WHERE do SQL",
+      "O percentual de nulos na Gold",
+      "Regras de row filtering do catálogo como única hipótese"
+    ],
+    "explanation": "Falhas de inicialização podem envolver configuração, capacidade, acesso, políticas e dependências. Eventos e mensagens do compute ajudam a identificar a origem."
+  },
+  {
+    "id": "O10",
+    "domain": "O",
+    "topic": "Dependências",
+    "level": "Aplicada",
+    "prompt": "Um notebook originalmente funcionava e começou a falhar com ImportError depois de uma atualização de biblioteca. Qual ação favorece diagnóstico e reprodutibilidade?",
+    "options": [
+      "Conferir versões do runtime e bibliotecas, fixar versões compatíveis e testar em ambiente controlado",
+      "Instalar aleatoriamente todas as versões disponíveis",
+      "Excluir a tabela de destino",
+      "Aumentar o timeout do SQL sem investigar a importação"
+    ],
+    "explanation": "ImportError após mudança de biblioteca sugere incompatibilidade ou ambiente divergente. Fixar e testar versões reduz variação entre execuções."
+  },
+  {
+    "id": "O11",
+    "domain": "O",
+    "topic": "Liquid clustering",
+    "level": "Intermediária",
+    "prompt": "Uma tabela Delta é consultada com filtros por diferentes colunas ao longo do tempo. Qual recurso ajuda a organizar fisicamente os dados por chaves de clustering flexíveis?",
+    "options": [
+      "Liquid clustering",
+      "Delta Sharing",
+      "Lakeflow Jobs retries",
+      "Row filter do Unity Catalog"
+    ],
+    "explanation": "Liquid clustering organiza dados para melhorar data skipping, permitindo adaptar chaves de clustering sem depender das partições tradicionais; suporte e requisitos devem ser observados."
+  },
+  {
+    "id": "O12",
+    "domain": "O",
+    "topic": "Predictive optimization",
+    "level": "Intermediária",
+    "prompt": "Qual é o objetivo da predictive optimization em tabelas gerenciadas do Unity Catalog elegíveis?",
+    "options": [
+      "Automatizar tarefas de manutenção apropriadas, como OPTIMIZE, VACUUM e coleta de estatísticas",
+      "Criar jobs com retries infinitos",
+      "Substituir as regras de autorização do catálogo",
+      "Executar cargas REST sem conector"
+    ],
+    "explanation": "Predictive optimization pode automatizar manutenção de tabelas gerenciadas elegíveis, reduzindo tarefas manuais, conforme configuração e suporte."
+  },
+  {
+    "id": "O13",
+    "domain": "O",
+    "topic": "OPTIMIZE",
+    "level": "Intermediária",
+    "prompt": "Uma tabela Delta apresenta muitos arquivos pequenos após ingestões frequentes. Qual operação ajuda a compactar os arquivos e melhorar a eficiência das leituras?",
+    "options": [
+      "OPTIMIZE",
+      "GRANT SELECT",
+      "DESCRIBE HISTORY exclusivamente",
+      "TRUNCATE TABLE"
+    ],
+    "explanation": "OPTIMIZE reorganiza/compacta dados em arquivos mais adequados; em tabelas com liquid clustering, também realiza organização conforme as chaves e recursos suportados."
+  },
+  {
+    "id": "O14",
+    "domain": "O",
+    "topic": "VACUUM",
+    "level": "Aplicada",
+    "prompt": "Um engenheiro quer remover arquivos de dados não mais referenciados que ultrapassaram o período de retenção. Qual operação deve considerar e qual cuidado é necessário?",
+    "options": [
+      "VACUUM; avaliar retenção, consultas históricas e consumidores antes de remover arquivos",
+      "DROP TABLE; não há impacto sobre leitores",
+      "OPTIMIZE; garante exclusão de todo histórico imediatamente",
+      "INSERT OVERWRITE; preserva todas as versões para sempre"
+    ],
+    "explanation": "VACUUM remove arquivos não referenciados conforme retenção e pode limitar time travel e outros processos dependentes de versões históricas. Não deve ser usado sem considerar impactos."
+  },
+  {
+    "id": "O15",
+    "domain": "O",
+    "topic": "Medição de desempenho",
+    "level": "Aplicada",
+    "prompt": "Após modificar spark.sql.shuffle.partitions, como avaliar se a alteração realmente melhorou a execução?",
+    "options": [
+      "Comparar execuções representativas com o baseline, considerando volume, configuração, duração, shuffle e spill",
+      "Concluir que qualquer alteração na configuração sempre melhora o job",
+      "Comparar apenas o nome do cluster",
+      "Medir somente o tamanho do notebook"
+    ],
+    "explanation": "Mudanças de tuning devem ser validadas com métricas de workloads comparáveis, considerando variabilidade, custo e gargalos, em vez de assumir melhoria."
+  },
+  {
+    "id": "G01",
+    "domain": "G",
+    "topic": "Hierarquia Unity Catalog",
+    "level": "Fundamental",
+    "prompt": "Qual é a ordem correta dos principais níveis de identificação de uma tabela governada no Unity Catalog?",
+    "options": [
+      "catalog.schema.table",
+      "schema.catalog.table",
+      "workspace.table.catalog",
+      "table.schema.catalog"
+    ],
+    "explanation": "O identificador de três níveis é composto por catálogo, schema e nome do objeto. Isso permite namespace e governança organizados."
+  },
+  {
+    "id": "G02",
+    "domain": "G",
+    "topic": "Managed tables",
+    "level": "Fundamental",
+    "prompt": "Qual característica distingue tabelas gerenciadas pelo Unity Catalog?",
+    "options": [
+      "Unity Catalog gerencia tanto metadados quanto o ciclo de vida do armazenamento da tabela",
+      "Não podem conter dados Delta",
+      "Sempre utilizam um caminho externo controlado exclusivamente pelo usuário",
+      "Não possuem privilégios de acesso"
+    ],
+    "explanation": "Em tabelas managed, Unity Catalog gerencia o armazenamento e o ciclo de vida dos dados, além dos metadados."
+  },
+  {
+    "id": "G03",
+    "domain": "G",
+    "topic": "External tables",
+    "level": "Intermediária",
+    "prompt": "Uma tabela externa é registrada no Unity Catalog sobre dados em um caminho de armazenamento controlado separadamente. Qual é o principal comportamento ao excluir a tabela com DROP TABLE?",
+    "options": [
+      "Seu registro de metadados é removido; os arquivos subjacentes normalmente permanecem no armazenamento",
+      "Todos os arquivos externos são obrigatoriamente apagados imediatamente",
+      "O catálogo inteiro é excluído",
+      "A tabela se torna managed automaticamente"
+    ],
+    "explanation": "DROP de tabela externa remove o registro do catálogo, sem gerenciar automaticamente a exclusão dos arquivos externos."
+  },
+  {
+    "id": "G04",
+    "domain": "G",
+    "topic": "Managed vs external",
+    "level": "Aplicada",
+    "prompt": "Uma equipe precisa aproveitar o ciclo de vida gerenciado e recursos de manutenção automatizada elegíveis do Unity Catalog, sem exigir um caminho específico controlado externamente. Qual escolha é mais adequada?",
+    "options": [
+      "Tabela managed",
+      "Tabela externa sempre",
+      "Arquivo local do notebook",
+      "View temporária"
+    ],
+    "explanation": "Tabelas managed são geralmente recomendadas quando não há requisito de manter o controle externo dos arquivos, e são elegíveis a recursos de otimização conforme suporte."
+  },
+  {
+    "id": "G05",
+    "domain": "G",
+    "topic": "CREATE TABLE",
+    "level": "Intermediária",
+    "prompt": "Qual comando cria uma tabela externa Delta no Unity Catalog, assumindo localização válida e privilégios necessários?",
+    "options": [
+      "CREATE TABLE c.s.t (id BIGINT) USING DELTA LOCATION 'abfss://container@conta.dfs.core.windows.net/t'",
+      "CREATE TABLE c.s.t (id BIGINT) USING DELTA sem LOCATION, em armazenamento gerenciado",
+      "CREATE VIEW c.s.t AS SELECT 1",
+      "GRANT SELECT ON TABLE c.s.t TO analistas"
+    ],
+    "explanation": "O uso de LOCATION explícita em uma localização externa autorizada permite registrar uma tabela externa. Sem LOCATION, normalmente será gerenciada."
+  },
+  {
+    "id": "G06",
+    "domain": "G",
+    "topic": "Privilégios",
+    "level": "Fundamental",
+    "prompt": "Qual privilégio permite consultar os dados de uma tabela, assumindo acesso aos níveis pai?",
+    "options": [
+      "SELECT",
+      "MODIFY",
+      "CREATE TABLE",
+      "MANAGE"
+    ],
+    "explanation": "SELECT permite ler dados da tabela ou view. USE CATALOG e USE SCHEMA, quando necessários, dão acesso aos níveis pai, mas não substituem SELECT."
+  },
+  {
+    "id": "G07",
+    "domain": "G",
+    "topic": "Privilégios",
+    "level": "Aplicada",
+    "prompt": "Analistas receberam SELECT em empresa.financeiro.transacoes, mas não conseguem consultá-la devido à ausência de acesso aos níveis pai. Qual combinação deve ser revisada?",
+    "options": [
+      "USE CATALOG no catálogo e USE SCHEMA no schema, além de SELECT na tabela",
+      "Somente MODIFY na tabela",
+      "CREATE TABLE no catálogo em vez de SELECT",
+      "Uso de um grupo diferente sem privilégios"
+    ],
+    "explanation": "Para consultar um objeto, os usuários precisam dos privilégios de uso nos níveis pai e do privilégio de leitura no objeto, diretamente ou por herança."
+  },
+  {
+    "id": "G08",
+    "domain": "G",
+    "topic": "GRANT",
+    "level": "Intermediária",
+    "prompt": "Qual comando concede leitura de uma tabela ao grupo analistas, assumindo privilégios do executor e acesso aos níveis pai?",
+    "options": [
+      "GRANT SELECT ON TABLE empresa.dw.vendas TO analistas",
+      "GRANT MODIFY ON TABLE empresa.dw.vendas TO analistas",
+      "ALTER TABLE empresa.dw.vendas ADD analistas",
+      "GRANT USE SCHEMA ON TABLE empresa.dw.vendas TO analistas"
+    ],
+    "explanation": "GRANT SELECT em uma tabela fornece permissão de leitura a um principal definido. Não concede automaticamente escrita."
+  },
+  {
+    "id": "G09",
+    "domain": "G",
+    "topic": "REVOKE",
+    "level": "Aplicada",
+    "prompt": "Um grupo não precisa mais de leitura de uma tabela que recebeu diretamente via GRANT SELECT. Qual comando remove essa concessão?",
+    "options": [
+      "REVOKE SELECT ON TABLE c.s.t FROM analistas",
+      "DROP TABLE c.s.t",
+      "DELETE FROM c.s.t WHERE grupo='analistas'",
+      "GRANT ALL PRIVILEGES ON TABLE c.s.t TO analistas"
+    ],
+    "explanation": "REVOKE remove a concessão especificada. É necessário verificar também outros caminhos de acesso, como privilégios herdados ou participação em outros grupos."
+  },
+  {
+    "id": "G10",
+    "domain": "G",
+    "topic": "Herança",
+    "level": "Aplicada",
+    "prompt": "Um grupo possui SELECT concedido no schema governado, com USE CATALOG e USE SCHEMA. Qual consequência geral da herança de privilégios do Unity Catalog?",
+    "options": [
+      "O privilégio pode se aplicar aos objetos atuais e futuros abrangidos pelo schema",
+      "Apenas a primeira tabela criada pode ser lida",
+      "O privilégio SELECT se converte automaticamente em MODIFY",
+      "O grupo se torna proprietário do metastore"
+    ],
+    "explanation": "Privilégios concedidos em níveis mais altos são herdados por objetos descendentes aplicáveis. A abrangência deve ser planejada para evitar excesso de acesso."
+  },
+  {
+    "id": "G11",
+    "domain": "G",
+    "topic": "Princípio de menor privilégio",
+    "level": "Aplicada",
+    "prompt": "O serviço de carga precisa inserir e atualizar dados apenas na tabela c.s.destino, sem administrar o catálogo. Qual prática é melhor?",
+    "options": [
+      "Conceder os privilégios necessários como MODIFY e os acessos aos níveis pai, incluindo SELECT quando a operação exigir",
+      "Conceder ownership de todos os catálogos",
+      "Usar sempre ALL PRIVILEGES em todo o metastore",
+      "Compartilhar senha de um administrador"
+    ],
+    "explanation": "Menor privilégio concede somente o necessário para as operações reais. MODIFY autoriza alterações de dados e certas operações também exigem SELECT."
+  },
+  {
+    "id": "G12",
+    "domain": "G",
+    "topic": "Row filters",
+    "level": "Intermediária",
+    "prompt": "Usuários de diferentes regiões devem consultar a mesma tabela, mas visualizar apenas linhas permitidas conforme identidade/grupo. Qual recurso é apropriado?",
+    "options": [
+      "Row filter baseado em função/política de autorização adequada",
+      "Column mask exclusivamente sobre o nome da coluna",
+      "OPTIMIZE com clustering por região",
+      "Vacuum com retenção por grupo"
+    ],
+    "explanation": "Row filtering restringe linhas retornadas de acordo com condições de autorização, sem tratar o agrupamento físico como controle de acesso."
+  },
+  {
+    "id": "G13",
+    "domain": "G",
+    "topic": "Column masks",
+    "level": "Intermediária",
+    "prompt": "Analistas devem consultar uma tabela de clientes, mas o documento pessoal deve ser mascarado para usuários não autorizados. Qual recurso usar?",
+    "options": [
+      "Column mask",
+      "Lakeflow Job retry",
+      "SELECT DISTINCT aplicado ao documento",
+      "Repartition por documento"
+    ],
+    "explanation": "Column masks aplicam lógica de mascaramento à coluna dependendo de regras e identidade, preservando o acesso autorizado a outros dados."
+  },
+  {
+    "id": "G14",
+    "domain": "G",
+    "topic": "ABAC",
+    "level": "Aplicada",
+    "prompt": "Centenas de tabelas contêm colunas classificadas como sensíveis por tags governadas. A empresa quer regras centrais de mascaramento, evitando configurar manualmente cada coluna. Qual recurso avaliar?",
+    "options": [
+      "Políticas ABAC do Unity Catalog baseadas em atributos/tags governadas, quando disponíveis",
+      "Criar um notebook para cada usuário e nenhuma política",
+      "Aplicar OPTIMIZE em todas as colunas sensíveis",
+      "Alterar o nome das colunas para começar com 'secret_'"
+    ],
+    "explanation": "ABAC permite centralizar controles de acesso, filtragem de linhas e mascaramento baseados em atributos governados, conforme disponibilidade e requisitos."
+  },
+  {
+    "id": "G15",
+    "domain": "G",
+    "topic": "Linhagem",
+    "level": "Aplicada",
+    "prompt": "Uma coluna Gold apresenta inconsistência e é necessário identificar as tabelas upstream que contribuíram para sua transformação. Que recurso auxilia essa investigação?",
+    "options": [
+      "Linhagem do Unity Catalog",
+      "Autoscaling do cluster",
+      "COPY INTO FORCE",
+      "Git push exclusivamente"
+    ],
+    "explanation": "Linhagem mostra dependências de ativos derivadas do processamento capturado pela plataforma e ajuda a avaliar origem e impacto."
+  },
+  {
+    "id": "G16",
+    "domain": "G",
+    "topic": "Auditoria",
+    "level": "Intermediária",
+    "prompt": "A equipe precisa investigar ações administrativas e acessos registrados na plataforma. Qual recurso é adequado quando disponível e autorizado?",
+    "options": [
+      "System tables de auditoria, como system.access.audit",
+      "spark.sql.shuffle.partitions",
+      "Schema location do Auto Loader",
+      "A estrutura de arquivos do Delta log como substituto de toda auditoria"
+    ],
+    "explanation": "Tabelas de sistema de auditoria registram eventos da plataforma para investigação, com acesso e cobertura sujeitos à configuração e permissões."
+  },
+  {
+    "id": "G17",
+    "domain": "G",
+    "topic": "Service principals",
+    "level": "Aplicada",
+    "prompt": "Um pipeline deve acessar dados automaticamente sem utilizar credenciais pessoais de um colaborador. Qual principal é mais indicado?",
+    "options": [
+      "Service principal com privilégios restritos ao workload",
+      "Usuário anônimo",
+      "Grupo global com credenciais compartilhadas",
+      "Proprietário do metastore usado por todos os jobs"
+    ],
+    "explanation": "Service principals representam identidades de aplicações/automação e permitem atribuir permissões próprias, reduzindo dependência de contas pessoais."
+  },
+  {
+    "id": "G18",
+    "domain": "G",
+    "topic": "External locations",
+    "level": "Intermediária",
+    "prompt": "Qual objeto do Unity Catalog associa um caminho de armazenamento de objetos a uma credencial de armazenamento para governar acessos?",
+    "options": [
+      "External location",
+      "Streaming table",
+      "SQL warehouse",
+      "Lakeflow Job schedule"
+    ],
+    "explanation": "Uma external location combina caminho de armazenamento e credencial de acesso, permitindo governar operações em dados externos segundo privilégios."
+  },
+  {
+    "id": "G19",
+    "domain": "G",
+    "topic": "Storage credentials",
+    "level": "Intermediária",
+    "prompt": "Ao configurar uma external location, qual objeto representa os mecanismos de autenticação autorizados para acessar o armazenamento da cloud?",
+    "options": [
+      "Storage credential",
+      "Cluster policy",
+      "Table update trigger",
+      "Delta transaction version"
+    ],
+    "explanation": "Storage credentials representam acesso autenticado ao armazenamento e devem ser configuradas com privilégios e escopo apropriados."
+  },
+  {
+    "id": "G20",
+    "domain": "G",
+    "topic": "Volumes e privilégios",
+    "level": "Aplicada",
+    "prompt": "Uma equipe precisa ler arquivos de um volume existente sem alterar seu conteúdo. Qual privilégio de objeto é apropriado, além dos acessos pai?",
+    "options": [
+      "READ VOLUME",
+      "WRITE VOLUME exclusivamente",
+      "MODIFY em uma tabela não relacionada",
+      "CREATE CATALOG"
+    ],
+    "explanation": "READ VOLUME autoriza leitura dos arquivos do volume. WRITE VOLUME permite alterações quando também autorizado, e não é necessário para leitura apenas."
+  },
+  {
+    "id": "G21",
+    "domain": "G",
+    "topic": "Governança de views",
+    "level": "Aplicada",
+    "prompt": "O time de BI precisa consumir somente colunas públicas, sem acesso direto às tabelas sensíveis subjacentes. Qual solução pode atender?",
+    "options": [
+      "Criar uma view governada com as colunas permitidas e conceder os privilégios adequados sobre ela",
+      "Conceder SELECT em todas as tabelas sensíveis e pedir que analistas não usem certas colunas",
+      "Exportar diariamente todos os dados não mascarados para uma pasta pública",
+      "Aumentar a capacidade do SQL warehouse"
+    ],
+    "explanation": "Views governadas podem fornecer uma interface controlada de dados. As permissões, compute e semântica de segurança da view devem ser configuradas de acordo com Unity Catalog."
+  }
+]
