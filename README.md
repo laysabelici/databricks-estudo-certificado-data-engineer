@@ -11,7 +11,7 @@ A proposta é combinar fundamentação teórica, conhecimento arquitetural, exem
 | Material | Descrição | Acesso |
 |---|---|---|
 | Apostila de estudo | Fundamentação teórica, arquiteturas, fluxogramas e exemplos técnicos | [Acessar apostila em PDF](./material-de-estudo) |
-| Simulados interativos | 135 questões autorais com correção automática e acompanhamento de desempenho | [Acessar simulados online](https://laysabelici.github.io/databricks-estudo-certificado-data-engineer/) |
+| Simulados interativos | 135 questões autorais com correção automática e acompanhamento de desempenho | [Acessar simulados online](https://laysabelici.github.io/databricks-estudo-certificado-data-engineer/build-simulado/index.html) |
 ## Apostila de estudo
 
 Material voltado à compreensão dos conceitos, componentes e práticas de engenharia de dados no ecossistema Databricks, abordando:
@@ -29,7 +29,7 @@ Material voltado à compreensão dos conceitos, componentes e práticas de engen
 
 Plataforma educacional desenvolvida para proporcionar uma experiência de preparação semelhante ao formato da certificação.
 
-**[Iniciar simulado](https://laysabelici.github.io/databricks-estudo-certificado-data-engineer/)**
+**[Iniciar Simulado](https://laysabelici.github.io/databricks-estudo-certificado-data-engineer/build-simulado/index.html)**
 
 ### Funcionalidades
 
